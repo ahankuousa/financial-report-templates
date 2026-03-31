@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>股市晨報 · 2026年3月31日</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --news: #FAF8F3;
+            --ink: #1a1a1a;
+            --rule: #C8B89A;
+            --accent: #8B0000;
+            --muted: #6B6560;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background: var(--news);
+            color: var(--ink);
+            line-height: 1.7;
+        }
+
+        /* Masthead */
+        .masthead {
+            border-bottom: 4px double var(--ink);
+            padding: 20px 60px 16px;
+            text-align: center;
+        }
+        .masthead-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--muted);
+            letter-spacing: 1px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 12px;
+        }
+        .masthead-title {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 900;
+            font-size: clamp(40px, 7vw, 80px);
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+        .masthead-sub {
+            font-size: 13px;
+            color: var(--muted);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+        .masthead-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--muted);
+            padding-top: 10px;
+            border-top: 1px solid var(--rule);
+            margin-top: 12px;
+        }
+
+        /* Body columns */
+        .body-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 60px 50px;
+        }
+        .col-header {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .col-rule {
+            flex: 1;
+            height: 1px;
+            background: var(--rule);
+        }
+        .col-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        .front-page {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Main story */
+        .lead-story { border-right: 1px solid var(--rule); padding-right: 30px; }
+        .headline-xl {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            letter-spacing: -0.5px;
+        }
+        .headline-xl small {
+            display: block;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            font-family: sans-serif;
+        }
+        .deck {
+            font-size: 15px;
+            color: var(--muted);
+            font-style: italic;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--rule);
+            line-height: 1.7;
+        }
+        .story-body { font-size: 14px; line-height: 1.9; }
+        .story-body p { margin-bottom: 14px; text-align: justify; }
+        .story-body p::first-letter {
+            font-size: 48px;
+            font-weight: 900;
+            float: left;
+            line-height: 0.8;
+            margin: 6px 8px 0 0;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+        }
+        .story-body .no-drop::first-letter { font-size: inherit; float: none; margin: 0; color: inherit; }
+
+        /* Side columns */
+        .col-stack { display: flex; flex-direction: column; gap: 20px; }
+        .story-sm h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .story-sm p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+        .rule-v { border-right: 1px solid var(--rule); margin: 0 20px; }
+
+        /* Stats bar */
+        .stats-bar {
+            background: var(--ink);
+            color: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 16px 40px;
+            margin: 20px 0;
+        }
+        .stat-item { text-align: center; }
+        .stat-lbl { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 4px; }
+        .stat-val { font-size: 22px; font-weight: 700; }
+        .stat-chg { font-size: 11px; margin-top: 2px; }
+        .up { color: #4CAF50; }
+        .dn { color: #F44336; }
+
+        /* Section break */
+        .section-break {
+            text-align: center;
+            margin: 30px 0;
+            color: var(--rule);
+            font-size: 20px;
+            letter-spacing: 16px;
+        }
+
+        /* Table */
+        .market-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+        .market-table caption {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-family: sans-serif;
+        }
+        .market-table th {
+            font-weight: 700;
+            text-align: left;
+            padding: 8px 10px;
+            border-bottom: 2px solid var(--ink);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .market-table td { padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+        .market-table tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+        .market-table .ticker { font-weight: 700; }
+        .market-table .price { font-weight: 700; }
+        .market-table .positive { color: #2E7D32; }
+        .market-table .negative { color: #C62828; }
+        .rec-pill {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 2px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .pill-buy { background: #E8F5E9; color: #2E7D32; }
+        .pill-hold { background: #FFF8E1; color: #F57F17; }
+        .pill-sell { background: #FFEBEE; color: #C62828; }
+
+        /* Insight box */
+        .insight-panel {
+            background: rgba(139,0,0,0.04);
+            border: 1px solid rgba(139,0,0,0.2);
+            border-left: 4px solid var(--accent);
+            padding: 20px 24px;
+            margin-bottom: 30px;
+        }
+        .insight-panel h4 {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+        .insight-panel p { font-size: 14px; line-height: 1.8; }
+        .insight-panel p:last-child { margin-bottom: 0; }
+
+        /* Footer */
+        footer {
+            border-top: 4px double var(--ink);
+            padding: 16px 60px;
+            text-align: center;
+            font-size: 10px;
+            color: var(--muted);
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .front-page { grid-template-columns: 1fr; }
+            .lead-story { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 20px; }
+            .body-wrap, .masthead { padding-left: 24px; padding-right: 24px; }
+            .stats-bar { flex-wrap: wrap; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="masthead">
+    <div class="masthead-top">
+        <span>Vol. CXXII · No. 8,912</span>
+        <span>Taiwan, R.O.C.</span>
+        <span>NT$ 25 per copy</span>
+    </div>
+    <h1 class="masthead-title">股市晨報</h1>
+    <p class="masthead-sub">Taiwan Financial Morning Post</p>
+    <div class="masthead-bottom">
+        <span>Tuesday, March 31, 2026</span>
+        <span>Price: NT$ 25 · US$ 1.50</span>
+        <span>Est. Readership: 320,000</span>
+    </div>
+</header>
+
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="stat-lbl">加權指數</div>
+        <div class="stat-val">32,198</div>
+        <div class="stat-chg dn">▼ 318 pts (-0.98%)</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-lbl">WTI 原油</div>
+        <div class="stat-val">$103</div>
+        <div class="stat-chg up">▲ +2.3%</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-lbl">VIX</div>
+        <div class="stat-val">30.2</div>
+        <div class="stat-chg dn">▲ 4.8%</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-lbl">布倫特</div>
+        <div class="stat-val">$111-115</div>
+        <div class="stat-chg up">▲ 56% YoY</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-lbl">台積電 ADR</div>
+        <div class="stat-val">$179</div>
+        <div class="stat-chg up">▲ +0.56%</div>
+    </div>
+</div>
+
+<div class="body-wrap">
+    <div class="front-page">
+        <div class="lead-story">
+            <h2 class="headline-xl">
+                <small>頭條新聞 · 能源危機</small>
+                油價狂飆五成六　霍爾木茲封鎖每日缺口八百萬桶
+            </h2>
+            <p class="deck">美伊戰爭僵局加劇，布倫特觸及 $115 — 麥格理警告若海峽封鎖持續一個月，油價可能測試 $150 天價</p>
+            <div class="story-body">
+                <p>【綜合訊】國際油價在美伊戰爭的陰霾下持續飆漲，布倫特原油昨日觸及 $111~$115 區間，WTI 西德州原油同步升至 $103，為 2022 年 7 月以來最高水位。自美伊衝突爆發以來，油價已累計飆漲達 56%，令全球能源市場陷入前所未有的供應緊張局面。</p>
+                <p class="no-drop">霍爾木茲海峽作為全球最重要的石油運輸要塞，每日承載約 800 至 900 萬桶原油通行，相當於全球海運原油總量的五分之一。海峽一旦封鎖，全球能源供應鏈即面臨斷裂危機。</p>
+                <p class="no-drop">白宮發言人表示，川普總統向《金融時報》表示偏好「不經戰鬥奪取伊朗油田」，但同時警告若談判破裂，將「摧毀伊朗油田並重開霍爾木茲」。美國財長 Bessent 表示：「全球油市每日缺口約 1,000 至 1,200 萬桶」，IEA 協調釋出戰備储油，僅填補約 400 萬桶。</p>
+                <p class="no-drop">麥格理銀行最新報告指出：「若海峽封鎖持續一個月，油價可能觸及 $150/桶。」此一預測已從極端情境升級為華爾街各大機構的基準情境。</p>
+            </div>
+        </div>
+
+        <div class="col-stack">
+            <div class="story-sm">
+                <h3>🤖 Meta 單月暴跌19% 市值蒸發3,100億美元</h3>
+                <p>3月股價暴跌 19%，為 2022年10月以來最差單月表現。Evercore ISI 分析師 Mark Mahaney 直言：「這是 Meta 的大煙草時刻嗎？」</p>
+            </div>
+            <hr style="border:none; border-top: 1px solid var(--rule);">
+            <div class="story-sm">
+                <h3>📊 Nvidia 估值十年最合理 PE 34x 目標價$275</h3>
+                <p>Nvidia 今日股價區間 $166~$174，PE 34.2，為十年來估值最低水位。分析師喊多，12個月目標價 $275.95，潛在漲幅 66%。</p>
+            </div>
+            <hr style="border:none; border-top: 1px solid var(--rule);">
+            <div class="story-sm">
+                <h3>🔐 CrowdStrike 獲升評 目標價$450</h3>
+                <p>Wolfe Research 將評等從「同行持平」升至「優於大盤」，目標價 $450（約21.8%潛在漲幅）。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-break">❦ ❦ ❦</div>
+
+    <div class="col-header">
+        <div class="col-title">投資標的總覽</div>
+        <div class="col-rule"></div>
+    </div>
+
+    <table class="market-table">
+        <caption>本報精選標的一覽（2026年3月31日）</caption>
+        <thead>
+            <tr>
+                <th>代號</th>
+                <th>名稱</th>
+                <th>類型</th>
+                <th>現價</th>
+                <th>目標價</th>
+                <th>評等</th>
+                <th>摘要</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="ticker">XLE</td>
+                <td>能源精選板塊ETF</td>
+                <td>美股ETF</td>
+                <td class="price">~$98</td>
+                <td>—</td>
+                <td><span class="rec-pill pill-buy">買入</span></td>
+                <td>油價飆漲56%直接受惠，能源YoY+25%</td>
+            </tr>
+            <tr>
+                <td class="ticker">CVX</td>
+                <td>Chevron</td>
+                <td>美股</td>
+                <td class="price">~$211.65</td>
+                <td>—</td>
+                <td><span class="rec-pill pill-buy">買入</span></td>
+                <td>PE 31.86，股息率3.3%，油氣一體化</td>
+            </tr>
+            <tr>
+                <td class="ticker">NVDA</td>
+                <td>Nvidia</td>
+                <td>美股</td>
+                <td class="price">~$166-174</td>
+                <td>$275.95</td>
+                <td><span class="rec-pill pill-buy">買入</span></td>
+                <td>PE 34x十年最低，GPU剛需，目標$275</td>
+            </tr>
+            <tr>
+                <td class="ticker">CRWD</td>
+                <td>CrowdStrike</td>
+                <td>美股</td>
+                <td class="price">~$370</td>
+                <td>$450</td>
+                <td><span class="rec-pill pill-buy">買入</span></td>
+                <td>網安剛需，Wolfe升評，估值合理</td>
+            </tr>
+            <tr>
+                <td class="ticker">META</td>
+                <td>Meta</td>
+                <td>美股</td>
+                <td class="price">~$510</td>
+                <td>$775</td>
+                <td><span class="rec-pill pill-hold">觀望</span></td>
+                <td>情緒觸底，長線首選（摩根士丹利）</td>
+            </tr>
+            <tr>
+                <td class="ticker">AAL/UAL/DAL</td>
+                <td>航空公司</td>
+                <td>美股</td>
+                <td class="price">—</td>
+                <td>—</td>
+                <td><span class="rec-pill pill-sell">回避</span></td>
+                <td>油價$100+侵蝕成本，疫後復甦更艱難</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="insight-panel">
+        <h4>📌 本報觀點</h4>
+        <p>能源危機常態化信號明確：霍爾木茲問題並非短期可解，即使軍事行動成功，清除水雷並重新開放航道亦需數週，能源股短線仍有支撐。</p>
+        <p>Q1 2026 末，市場明顯從高本夢比科技股輪動至能源、金融、消費等價值/實體資產。操作策略應順勢而為，提高價值股比重，降低科技股部位。</p>
+    </div>
+
+    <div class="col-header">
+        <div class="col-title">風險警示</div>
+        <div class="col-rule"></div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:16px; font-size:12px; margin-bottom:30px;">
+        <div style="border:1px solid var(--rule); padding:16px;">
+            <div style="font-weight:700; margin-bottom:6px;">🚨 霍爾木茲快速開放</div>
+            <p style="color:var(--muted); line-height:1.6;">若美伊達成停火協議，油價可能單日暴跌 20%+，能源股將面臨急促回吐。</p>
+        </div>
+        <div style="border:1px solid var(--rule); padding:16px;">
+            <div style="font-weight:700; margin-bottom:6px;">🚨 Q1 財報季</div>
+            <p style="color:var(--muted); line-height:1.6;">科技股盈餘成長力存疑。Nvidia 若財測不如預期，整個 AI 供應鏈將承壓。</p>
+        </div>
+        <div style="border:1px solid var(--rule); padding:16px;">
+            <div style="font-weight:700; margin-bottom:6px;">🚨 通膨二次爆發</div>
+            <p style="color:var(--muted); line-height:1.6;">油價維持高檔時間越長，CPI 壓力越大，Fed 政策空間越窄。</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    股市晨報 Morning Financial Post · 2026年3月31日 · 第八版<br>
+    聲明：本報內容僅供參考，不構成任何投資建議<br>
+    資料來源：CNBC · Bloomberg · Reuters · MarketWatch · The Motley Fool · Fortune
+</footer>
+
+</body>
+</html>

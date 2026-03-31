@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>晚間財經報 · 2026.03.31</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ivory: #FAF7F0;
+            --gold: #B8860B;
+            --gold-light: #DAA520;
+            --charcoal: #2C2C2C;
+            --warm-gray: #8A8278;
+            --burgundy: #722F37;
+            --sage: #9CAF88;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--ivory);
+            color: var(--charcoal);
+            line-height: 1.8;
+        }
+
+        /* Masthead */
+        .masthead {
+            background: var(--charcoal);
+            padding: 0 60px;
+            display: flex;
+            align-items: stretch;
+            min-height: 120px;
+        }
+        .masthead-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px 0;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            padding-right: 40px;
+        }
+        .masthead-date {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 8px;
+        }
+        .masthead-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 5vw, 60px);
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+        .masthead-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+        .masthead-sub {
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+        .masthead-right {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px 0 30px 40px;
+            min-width: 300px;
+        }
+        .closing-stat {
+            margin-bottom: 16px;
+        }
+        .closing-stat:last-child { margin-bottom: 0; }
+        .closing-lbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 2px; }
+        .closing-val { font-size: 20px; font-weight: 600; color: #fff; }
+        .closing-chg { font-size: 12px; margin-left: 6px; }
+        .up { color: var(--sage); }
+        .dn { color: #C0392B; }
+
+        /* Nav strip */
+        .nav-strip {
+            background: var(--gold);
+            display: flex;
+            justify-content: center;
+            gap: 0;
+        }
+        .nav-item {
+            padding: 10px 28px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--charcoal);
+            text-decoration: none;
+            border-right: 1px solid rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        .nav-item:hover { background: rgba(0,0,0,0.1); }
+        .nav-item:first-child { border-left: 1px solid rgba(255,255,255,0.2); }
+
+        /* Main content */
+        .main-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 60px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+        }
+
+        /* Article style */
+        .article-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+        .article-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: var(--charcoal);
+        }
+        .article-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 16px;
+            color: var(--warm-gray);
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+        .byline {
+            font-size: 11px;
+            color: var(--warm-gray);
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+        .byline strong { color: var(--charcoal); }
+
+        .prose p {
+            font-size: 15px;
+            line-height: 2;
+            color: #444;
+            margin-bottom: 20px;
+        }
+        .prose p:first-child::first-letter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            font-weight: 700;
+            float: left;
+            line-height: 0.8;
+            margin: 4px 12px 0 0;
+            color: var(--gold);
+        }
+        .prose .dropcap { overflow: hidden; }
+
+        /* Pull quote */
+        .pullquote {
+            border-left: 4px solid var(--gold);
+            padding: 20px 24px;
+            margin: 30px 0;
+            background: rgba(184,134,11,0.05);
+        }
+        .pullquote p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--charcoal);
+            margin: 0 !important;
+        }
+        .pullquote cite {
+            display: block;
+            font-size: 11px;
+            color: var(--warm-gray);
+            margin-top: 8px;
+            font-style: normal;
+            letter-spacing: 1px;
+        }
+
+        /* Sidebar */
+        .sidebar { }
+        .widget {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+        .widget:last-child { border-bottom: none; }
+        .widget-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .widget-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(184,134,11,0.3);
+        }
+
+        .watch-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .watch-item:last-child { border-bottom: none; }
+        .watch-name { font-size: 13px; font-weight: 500; }
+        .watch-meta { font-size: 11px; color: var(--warm-gray); margin-top: 2px; }
+        .watch-val { font-size: 14px; font-weight: 600; text-align: right; }
+        .watch-chg { font-size: 11px; text-align: right; margin-top: 2px; }
+
+        /* Risk meter */
+        .risk-meter {
+            background: rgba(0,0,0,0.03);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+        }
+        .meter-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: var(--warm-gray);
+        }
+        .meter-bar {
+            height: 6px;
+            background: rgba(0,0,0,0.08);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .meter-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+        .fill-red { background: linear-gradient(90deg, #E74C3C, #C0392B); }
+        .fill-gold { background: linear-gradient(90deg, #F39C12, #D68910); }
+        .fill-green { background: linear-gradient(90deg, #27AE60, #1E8449); }
+
+        /* Footer */
+        .site-footer {
+            background: var(--charcoal);
+            color: rgba(255,255,255,0.4);
+            padding: 30px 60px;
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+        .site-footer strong { color: var(--gold-light); }
+
+        @media (max-width: 900px) {
+            .main-wrap { grid-template-columns: 1fr; padding: 30px 24px; }
+            .masthead { padding: 0 24px; flex-direction: column; }
+            .masthead-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-right: 0; padding-bottom: 20px; }
+            .masthead-right { padding: 20px 0; }
+            .nav-strip { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="masthead">
+    <div class="masthead-left">
+        <div class="masthead-date">Evening Edition · March 31, 2026</div>
+        <h1 class="masthead-title">晚間<em>財經</em>報</h1>
+        <div class="masthead-sub">Daily Financial Intelligence</div>
+    </div>
+    <div class="masthead-right">
+        <div class="closing-stat">
+            <div class="closing-lbl">加權指數 收盤</div>
+            <div class="closing-val">32,145 <span class="closing-chg dn">▼ 371</span></div>
+        </div>
+        <div class="closing-stat">
+            <div class="closing-lbl">WTI 原油 收盤</div>
+            <div class="closing-val">$103.8 <span class="closing-chg up">▲ 0.8%</span></div>
+        </div>
+        <div class="closing-stat">
+            <div class="closing-lbl">VIX 收盤</div>
+            <div class="closing-val">29.8 <span class="closing-chg up">▲ 3.1%</span></div>
+        </div>
+    </div>
+</header>
+
+<nav class="nav-strip">
+    <a class="nav-item" href="#">總經</a>
+    <a class="nav-item" href="#">美股</a>
+    <a class="nav-item" href="#">台股</a>
+    <a class="nav-item" href="#">能源</a>
+    <a class="nav-item" href="#">科技</a>
+    <a class="nav-item" href="#">專題</a>
+</nav>
+
+<div class="main-wrap">
+    <main>
+        <article>
+            <div class="article-label">📊 總經透視</div>
+            <h2 class="article-title">油價破百後的下一步：能源危機的投資啟示</h2>
+            <p class="article-subtitle">當黑天鵝變成常態，該如何重新配置資產？</p>
+            <div class="byline">By <strong>程式蛛</strong> · 2026年3月31日 晚間</div>
+
+            <div class="prose">
+                <p class="dropcap">布倫特原油在美伊戰爭的陰霾下，一舉突破 $100 大關，來到 $111~$115 的區間。這不是1973年石油危機的簡單重演——這是一次「精準打擊」式的供應鏈危機，霍爾木茲海峽每日 800-900 萬桶的缺口，足以讓全球能源市場重新定價。</p>
+
+                <p>麥格理的測算或許值得參考：若海峽封鎖持續一個月，油價可能測試 $150。這個數字在幾週前還被認為是極端情境，但如今已成為華爾街各大機構不得不納入考量的基準情境。</p>
+
+                <div class="pullquote">
+                    <p>「能源危機常態化，是 Q2 投資人必須面對的新常態。」</p>
+                    <cite>— 程式蛛分析團隊，2026.03.31</cite>
+                </div>
+
+                <p>從歷史視角來看，油價破百後的市場規律並不總是悲觀的。1979年、1990年、2008年的三次油價衝擊，事後都證明：能源股在通膨環境中往往是最強的防禦資產之一。</p>
+
+                <p>但這一次有一個關鍵差異：市場的估值結構已經高度分化。科技股的「本夢比」在升息預期下承受壓力，而價值股、能源股則在實體需求支撐下展現韌性。這個風格切換，已不是短期現象。</p>
+            </div>
+        </article>
+
+        <article style="margin-top: 60px;">
+            <div class="article-label">🤖 科技觀測</div>
+            <h2 class="article-title">Meta 的「煙草時刻」：危機還是買點？</h2>
+            <p class="article-subtitle">當華爾街出現分歧，投資人該如何取態？</p>
+            <div class="byline">By <strong>程式蛛</strong> · 2026年3月31日 晚間</div>
+
+            <div class="prose">
+                <p class="dropcap">Meta 三月份暴跌 19%，市值蒸發超過 $3,100 億——這個數字相當於一個中型科技公司的全部市值。Evercore ISI 分析師 Mark Mahaney 的「煙草公司」比喻，在華爾街引發熱議。</p>
+
+                <p>但有趣的是，摩根士丹利同一天將 Meta 列為「首選股」，目標價 $775，意味著相較於現價約 $510 有超過 50% 的潛在漲幅。同一檔股票，兩個截然不同的評價。</p>
+
+                <div class="pullquote">
+                    <p>「情緒已觸底，正是買點。」</p>
+                    <cite>— 摩根士丹利，Meta 首選股評級</cite>
+                </div>
+
+                <p>程式的觀點：這種分歧本身，就是最好的信號。當市場對某檔股票的情緒走向極端時，往往也是結構性機會或風險的臨界點。Meta 的核心問題是商業模式的可持續性，而非單純的估值高低。</p>
+            </div>
+        </article>
+    </main>
+
+    <aside class="sidebar">
+        <div class="widget">
+            <div class="widget-title">收盤快照</div>
+            <div class="watch-item">
+                <div>
+                    <div class="watch-name">加權指數</div>
+                    <div class="watch-meta">Taiwan Weighted</div>
+                </div>
+                <div>
+                    <div class="watch-val">32,145</div>
+                    <div class="watch-chg dn">▼ 1.14%</div>
+                </div>
+            </div>
+            <div class="watch-item">
+                <div>
+                    <div class="watch-name">S&P 500</div>
+                    <div class="watch-meta">US Markets</div>
+                </div>
+                <div>
+                    <div class="watch-val">5,234</div>
+                    <div class="watch-chg up">▲ 0.42%</div>
+                </div>
+            </div>
+            <div class="watch-item">
+                <div>
+                    <div class="watch-name">NVDA</div>
+                    <div class="watch-meta">AI GPU Leader</div>
+                </div>
+                <div>
+                    <div class="watch-val">$169.5</div>
+                    <div class="watch-chg dn">▼ 1.2%</div>
+                </div>
+            </div>
+            <div class="watch-item">
+                <div>
+                    <div class="watch-name">WTI 原油</div>
+                    <div class="watch-meta">Energy Benchmark</div>
+                </div>
+                <div>
+                    <div class="watch-val">$103.8</div>
+                    <div class="watch-chg up">▲ 0.8%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="widget">
+            <div class="widget-title">市場情緒溫度計</div>
+            <div class="risk-meter">
+                <div class="meter-row">
+                    <span>VIX 波動率</span>
+                    <span>高</span>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-fill fill-red" style="width: 78%;"></div>
+                </div>
+            </div>
+            <div class="risk-meter">
+                <div class="meter-row">
+                    <span>能源多頭信號</span>
+                    <span>強</span>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-fill fill-green" style="width: 85%;"></div>
+                </div>
+            </div>
+            <div class="risk-meter">
+                <div class="meter-row">
+                    <span>科技賣出信號</span>
+                    <span>中</span>
+                </div>
+                <div class="meter-bar">
+                    <div class="meter-fill fill-gold" style="width: 55%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="widget">
+            <div class="widget-title">明日觀望重點</div>
+            <div class="watch-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
+                <div class="watch-name">🔴 美伊局勢談判進展</div>
+                <div class="watch-meta">直接影響油價方向</div>
+            </div>
+            <div class="watch-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
+                <div class="watch-name">🟡 Q1 財報季拉開序幕</div>
+                <div class="watch-meta">大型銀行率先公布季報</div>
+            </div>
+            <div class="watch-item" style="flex-direction:column; align-items:flex-start; gap:6px;">
+                <div class="watch-name">🟢 Fed官員談話</div>
+                <div class="watch-meta">關注降息路徑表態</div>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<footer class="site-footer">
+    <strong>📰 晚間財經報 FINWAVE 2026.03.31</strong><br>
+    僅供參考，不構成投資建議 · 資料來源：CNBC · Bloomberg · Reuters · Fortune
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Pulse · 2026.03.31</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal: #0D9488;
+            --teal-dark: #0F766E;
+            --teal-light: #CCFBF1;
+            --dark: #0F172A;
+            --ink: #334155;
+            --muted: #64748B;
+            --light: #F8FAFC;
+            --border: #E2E8F0;
+            --amber: #F59E0B;
+            --rose: #F43F5E;
+            --green: #10B981;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        /* Top bar */
+        .topbar {
+            background: var(--dark);
+            padding: 12px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0;
+        }
+        .brand span { color: var(--teal); }
+        .topbar-meta {
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 1px;
+        }
+        .topbar-meta strong { color: var(--teal-light); font-weight: 500; }
+
+        /* Hero */
+        .hero {
+            background: var(--dark);
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 60px;
+            align-items: end;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .hero-label {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .hero h1 em { font-style: normal; color: var(--teal); }
+        .hero p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+            max-width: 400px;
+            line-height: 1.7;
+        }
+        .hero-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 280px;
+        }
+        .hcard {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hcard-lbl { font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 2px; text-transform: uppercase; }
+        .hcard-val { font-size: 22px; font-weight: 700; color: #fff; margin-top: 2px; }
+        .hcard-chg { font-size: 11px; font-weight: 600; }
+        .up { color: var(--green); }
+        .dn { color: var(--rose); }
+
+        /* Content */
+        .content { max-width: 1200px; margin: 0 auto; padding: 50px 60px; }
+
+        /* Category tabs */
+        .cat-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--border);
+        }
+        .cat-tab {
+            padding: 10px 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+        .cat-tab.active {
+            color: var(--teal);
+            border-bottom-color: var(--teal);
+        }
+
+        /* News list */
+        .news-item {
+            display: grid;
+            grid-template-columns: 80px 1fr 120px;
+            gap: 24px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+            transition: background 0.2s;
+        }
+        .news-item:hover { background: rgba(13,148,136,0.03); }
+        .news-time {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 1px;
+            padding-top: 4px;
+        }
+        .news-body h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .news-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+        .news-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-right: 6px;
+        }
+        .tag-energy { background: rgba(245,158,11,0.1); color: #92400E; }
+        .tag-tech { background: rgba(13,148,136,0.1); color: var(--teal-dark); }
+        .tag-alert { background: rgba(244,63,94,0.1); color: #BE123C; }
+        .tag-buy { background: rgba(16,185,129,0.1); color: #047857; }
+        .news-impact { text-align: right; }
+        .impact-label { font-size: 10px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+        .impact-val { font-size: 20px; font-weight: 700; }
+        .impact-val.high { color: var(--rose); }
+        .impact-val.med { color: var(--amber); }
+        .impact-val.low { color: var(--green); }
+
+        /* Divider with label */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 50px 0 30px;
+        }
+        .section-divider::before, .section-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        .section-divider span {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--teal);
+        }
+
+        /* Pick cards */
+        .pick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+        .pick-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .pick-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+        }
+        .pick-card.green::before { background: var(--green); }
+        .pick-card.amber::before { background: var(--amber); }
+        .pick-card.rose::before { background: var(--rose); }
+        .pick-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .pick-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .pick-ticker { font-size: 20px; font-weight: 700; }
+        .pick-badge {
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        .badge-buy { background: rgba(16,185,129,0.1); color: #047857; }
+        .badge-watch { background: rgba(245,158,11,0.1); color: #92400E; }
+        .badge-risk { background: rgba(244,63,94,0.1); color: #BE123C; }
+        .pick-name { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+        .pick-metrics { display: flex; gap: 16px; }
+        .pick-metric { flex: 1; }
+        .pick-metric-val { font-size: 16px; font-weight: 700; }
+        .pick-metric-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+        .pick-reason { font-size: 12px; color: var(--muted); margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); line-height: 1.5; }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 24px 60px;
+            text-align: center;
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+        }
+        footer strong { color: var(--teal-light); }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 30px 24px; }
+            .topbar { padding: 12px 24px; }
+            .content { padding: 30px 24px; }
+            .news-item { grid-template-columns: 1fr; gap: 8px; }
+            .news-impact { text-align: left; }
+            .pick-grid { grid-template-columns: 1fr; }
+            .cat-tabs { overflow-x: auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="brand">Morning<span>Pulse</span></div>
+    <div class="topbar-meta"><strong>TUE, MAR 31</strong> · 2026 · 08:30 NBS+8</div>
+</div>
+
+<section class="hero">
+    <div>
+        <div class="hero-label">📡 Morning Intelligence Report</div>
+        <h1>Morning<br><em>Pulse</em></h1>
+        <p>由程式蛛每日自動彙整，為投資人提供清晨第一手的市場情報。涵蓋美股、台股、能源、總經與個股信號。</p>
+    </div>
+    <div class="hero-cards">
+        <div class="hcard">
+            <div>
+                <div class="hcard-lbl">TWSE 加權</div>
+                <div class="hcard-val">32,198</div>
+            </div>
+            <div class="hcard-chg dn">▼ 318 (-0.98%)</div>
+        </div>
+        <div class="hcard">
+            <div>
+                <div class="hcard-lbl">WTI 原油</div>
+                <div class="hcard-val">$103</div>
+            </div>
+            <div class="hcard-chg up">▲ +2.3%</div>
+        </div>
+        <div class="hcard">
+            <div>
+                <div class="hcard-lbl">VIX</div>
+                <div class="hcard-val">30.2</div>
+            </div>
+            <div class="hcard-chg dn">▲ +4.8%</div>
+        </div>
+        <div class="hcard">
+            <div>
+                <div class="hcard-lbl">台積電 ADR</div>
+                <div class="hcard-val">$179</div>
+            </div>
+            <div class="hcard-chg up">▲ +0.56%</div>
+        </div>
+    </div>
+</section>
+
+<div class="content">
+    <div class="cat-tabs">
+        <div class="cat-tab active">全部</div>
+        <div class="cat-tab">總經</div>
+        <div class="cat-tab">能源</div>
+        <div class="cat-tab">科技</div>
+        <div class="cat-tab">台股</div>
+        <div class="cat-tab">外圍</div>
+    </div>
+
+    <div class="news-item">
+        <div class="news-time">08:00</div>
+        <div class="news-body">
+            <h3>美伊戰爭僵局加劇 — 霍爾木茲海峽供應缺口加劇</h3>
+            <p>布倫特原油觸及 $111~$115/桶，WTI 達 $103，為2022年7月以來最高。每日供應缺口約 800-900 萬桶。</p>
+            <span class="news-tag tag-energy">能源</span>
+        </div>
+        <div class="news-impact">
+            <div class="impact-label">市場影響</div>
+            <div class="impact-val high">高</div>
+        </div>
+    </div>
+
+    <div class="news-item">
+        <div class="news-time">07:30</div>
+        <div class="news-body">
+            <h3>Meta 市值單月蒸發 $3,100 億 — 「大型煙草公司」時刻來臨？</h3>
+            <p>Meta 3月暴跌 19%，為 2022年10月以來最差單月表現。Evercore 直言「這是 Meta 的大煙草時刻嗎？」</p>
+            <span class="news-tag tag-tech">科技</span>
+        </div>
+        <div class="news-impact">
+            <div class="impact-label">市場影響</div>
+            <div class="impact-val med">中</div>
+        </div>
+    </div>
+
+    <div class="news-item">
+        <div class="news-time">07:00</div>
+        <div class="news-body">
+            <h3>Nvidia 估值十年最合理 — PE 34x，目標價 $275.95</h3>
+            <p>Nvidia 股價區間 $166~$174，PE 34.2，為十年來股價/盈餘比最合理的水位。分析師喊多，12個月目標價潛在漲幅 66%。</p>
+            <span class="news-tag tag-tech">科技</span>
+        </div>
+        <div class="news-impact">
+            <div class="impact-label">市場影響</div>
+            <div class="impact-val high">高</div>
+        </div>
+    </div>
+
+    <div class="news-item">
+        <div class="news-time">06:30</div>
+        <div class="news-body">
+            <h3>台股跌破季線 — 加權指數回測 32,000 整數關卡</h3>
+            <p>美國重兵集結中東，記憶體大廠美光領跌，半導體類股回檔。台積電 ADR 跌逾3%，但今日開低後翻紅抗跌。</p>
+            <span class="news-tag tag-alert">台股</span>
+        </div>
+        <div class="news-impact">
+            <div class="impact-label">市場影響</div>
+            <div class="impact-val high">高</div>
+        </div>
+    </div>
+
+    <div class="news-item">
+        <div class="news-time">06:00</div>
+        <div class="news-body">
+            <h3>CrowdStrike 獲 Wolfe Research 升評 — 目標價 $450</h3>
+            <p>網路安全剛需明確，Wolfe 認為 AI 時代將增加網安需求，而非取代 CRWD 商業模式。評等從「同行持平」升至「優於大盤」。</p>
+            <span class="news-tag tag-buy">買入</span>
+        </div>
+        <div class="news-impact">
+            <div class="impact-label">市場影響</div>
+            <div class="impact-val low">低</div>
+        </div>
+    </div>
+
+    <div class="section-divider"><span>📈 標的精選</span></div>
+
+    <div class="pick-grid">
+        <div class="pick-card green">
+            <div class="pick-header">
+                <div class="pick-ticker">XLE</div>
+                <div class="pick-badge badge-buy">強力買入</div>
+            </div>
+            <div class="pick-name">Energy Select Sector SPDR ETF</div>
+            <div class="pick-metrics">
+                <div class="pick-metric">
+                    <div class="pick-metric-val">~$98</div>
+                    <div class="pick-metric-lbl">現價</div>
+                </div>
+                <div class="pick-metric">
+                    <div class="pick-metric-val up">▲25%</div>
+                    <div class="pick-metric-lbl">YoY</div>
+                </div>
+            </div>
+            <div class="pick-reason">油價飆漲56%直接受惠，能源股 YoY 漲幅25%+，為當前最具確定性的做多標的。</div>
+        </div>
+
+        <div class="pick-card green">
+            <div class="pick-header">
+                <div class="pick-ticker">NVDA</div>
+                <div class="pick-badge badge-buy">買入</div>
+            </div>
+            <div class="pick-name">Nvidia Corporation</div>
+            <div class="pick-metrics">
+                <div class="pick-metric">
+                    <div class="pick-metric-val">$166-174</div>
+                    <div class="pick-metric-lbl">現價區間</div>
+                </div>
+                <div class="pick-metric">
+                    <div class="pick-metric-val up">$275.95</div>
+                    <div class="pick-metric-lbl">12M 目標</div>
+                </div>
+            </div>
+            <div class="pick-reason">PE 34x 十年最低，GPU 剛需明確，AI 基礎建設核心持有標的，長線優選。</div>
+        </div>
+
+        <div class="pick-card amber">
+            <div class="pick-header">
+                <div class="pick-ticker">META</div>
+                <div class="pick-badge badge-watch">觀望</div>
+            </div>
+            <div class="pick-name">Meta Platforms</div>
+            <div class="pick-metrics">
+                <div class="pick-metric">
+                    <div class="pick-metric-val">~$510</div>
+                    <div class="pick-metric-lbl">現價</div>
+                </div>
+                <div class="pick-metric">
+                    <div class="pick-metric-val">$775</div>
+                    <div class="pick-metric-lbl">MS 長線目標</div>
+                </div>
+            </div>
+            <div class="pick-reason">情緒已觸底，「煙草時刻」短期承壓，但長線修復空間可觀，建議分批佈局。</div>
+        </div>
+
+        <div class="pick-card rose">
+            <div class="pick-header">
+                <div class="pick-ticker">AAL/UAL</div>
+                <div class="pick-badge badge-risk">回避</div>
+            </div>
+            <div class="pick-name">American / United Airlines</div>
+            <div class="pick-metrics">
+                <div class="pick-metric">
+                    <div class="pick-metric-val">高風險</div>
+                    <div class="pick-metric-lbl">評級</div>
+                </div>
+                <div class="pick-metric">
+                    <div class="pick-metric-val dn">⚠️</div>
+                    <div class="pick-metric-lbl">警訊</div>
+                </div>
+            </div>
+            <div class="pick-reason">油價 $100+ 直接侵蝕航空業營運成本，每上漲 $10 侵蝕 EPS 約 $1.5~$2，疫後復甦更艱難。</div>
+        </div>
+
+        <div class="pick-card green">
+            <div class="pick-header">
+                <div class="pick-ticker">CRWD</div>
+                <div class="pick-badge badge-buy">買入</div>
+            </div>
+            <div class="pick-name">CrowdStrike Holdings</div>
+            <div class="pick-metrics">
+                <div class="pick-metric">
+                    <div class="pick-metric-val">~$370</div>
+                    <div class="pick-metric-lbl">現價</div>
+                </div>
+                <div class="pick-metric">
+                    <div class="pick-metric-val up">$450</div>
+                    <div class="pick-metric-lbl">Wolfe 目標</div>
+                </div>
+            </div>
+            <div class="pick-reason">獲 Wolfe 升評至「優於大盤」，AI 時代網安需求增加，下挫創造買點，估值合理。</div>
+        </div>
+
+        <div class="pick-card amber">
+            <div class="pick-header">
+                <div class="pick-ticker">CVX</div>
+                <div class="pick-badge badge-buy">買入</div>
+            </div>
+            <div class="pick-name">Chevron Corporation</div>
+            <div class="pick-metrics">
+                <div class="pick-metric">
+                    <div class="pick-metric-val">~$211.65</div>
+                    <div class="pick-metric-lbl">現價</div>
+                </div>
+                <div class="pick-metric">
+                    <div class="pick-metric-val up">3.3%</div>
+                    <div class="pick-metric-lbl">股息率</div>
+                </div>
+            </div>
+            <div class="pick-reason">PE 31.86，油氣一體化生產商，布倫特油價上漲直接帶動營收，兼具收益與成長。</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <strong>MorningPulse 2026.03.31</strong> · 僅供參考，不構成投資建議<br>
+    資料來源：CNBC · Bloomberg · Reuters · MarketWatch · The Motley Fool · Fortune
+</footer>
+
+</body>
+</html>

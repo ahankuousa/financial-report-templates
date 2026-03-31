@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>晨間金融報 · 2026.03.31</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --midnight: #0A1628;
+            --navy: #0F2340;
+            --electric: #00D4FF;
+            --neon: #00FF88;
+            --silver: #8899AA;
+            --glass: rgba(255,255,255,0.04);
+            --border: rgba(255,255,255,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            background: var(--midnight);
+            color: #E8EDF2;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Nav */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,22,40,0.9);
+        }
+        .logo {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+        .logo span { color: var(--electric); }
+        .nav-tag {
+            background: var(--glass);
+            border: 1px solid var(--electric);
+            color: var(--electric);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        .live-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            background: var(--neon);
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%,100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 60px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--electric);
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: clamp(40px, 5vw, 68px);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+        .hero h1 .accent { color: var(--electric); }
+        .hero-desc { font-size: 15px; color: var(--silver); line-height: 1.8; margin-bottom: 30px; max-width: 480px; }
+        .hero-date {
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Index Cards */
+        .index-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .idx-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        .idx-card:hover {
+            border-color: var(--electric);
+            background: rgba(0,212,255,0.05);
+        }
+        .idx-card .lbl {
+            font-size: 10px;
+            color: var(--silver);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .idx-card .val {
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .idx-card .chg {
+            font-size: 13px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+        .up { color: var(--neon); }
+        .dn { color: #FF6B6B; }
+
+        /* Content */
+        .content { max-width: 1200px; margin: 0 auto; padding: 60px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 60px; }
+        .panel {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .panel-icon {
+            width: 36px; height: 36px;
+            background: rgba(0,212,255,0.1);
+            border: 1px solid rgba(0,212,255,0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        .panel-title { font-size: 14px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+        .panel-sub { font-size: 11px; color: var(--silver); }
+
+        .ticker-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .ticker-row:last-child { border-bottom: none; }
+        .ticker-name { font-weight: 600; font-size: 14px; }
+        .ticker-desc { font-size: 11px; color: var(--silver); margin-top: 2px; }
+        .ticker-right { text-align: right; }
+        .ticker-price { font-weight: 700; font-size: 15px; }
+        .ticker-chg { font-size: 12px; margin-top: 2px; }
+
+        /* Big stat */
+        .big-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            border-color: var(--neon);
+            transform: translateY(-2px);
+        }
+        .stat-val {
+            font-size: 36px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+        .stat-val.accent { color: var(--electric); }
+        .stat-lbl { font-size: 11px; color: var(--silver); margin-top: 6px; letter-spacing: 1px; text-transform: uppercase; }
+        .stat-sub { font-size: 12px; margin-top: 4px; }
+
+        /* Alert strip */
+        .alert-strip {
+            background: linear-gradient(90deg, rgba(255,107,107,0.15), rgba(255,107,107,0.05));
+            border: 1px solid rgba(255,107,107,0.3);
+            border-radius: 12px;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+        .alert-icon { font-size: 24px; }
+        .alert-text h4 { font-size: 13px; font-weight: 700; color: #FF6B6B; margin-bottom: 4px; }
+        .alert-text p { font-size: 12px; color: rgba(255,255,255,0.6); }
+
+        /* Section */
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--electric);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .signal-list { margin-bottom: 60px; }
+        .signal-item {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .signal-badge {
+            min-width: 60px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+        .sig-buy { background: rgba(0,255,136,0.1); color: var(--neon); border: 1px solid rgba(0,255,136,0.3); }
+        .sig-sell { background: rgba(255,107,107,0.1); color: #FF6B6B; border: 1px solid rgba(255,107,107,0.3); }
+        .sig-watch { background: rgba(255,215,0,0.1); color: #FFD700; border: 1px solid rgba(255,215,0,0.3); }
+        .signal-content h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+        .signal-content p { font-size: 12px; color: var(--silver); line-height: 1.6; }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 24px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--silver);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            nav, .hero, .content { padding: 20px; }
+            .hero { grid-template-columns: 1fr; }
+            .big-stats { grid-template-columns: 1fr 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+            footer { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">FIN<span>WAVE</span></div>
+    <div class="nav-tag"><span class="live-dot"></span>LIVE REPORT</div>
+</nav>
+
+<section class="hero">
+    <div>
+        <div class="hero-label">📡 Morning Intelligence · 2026.03.31</div>
+        <h1>晨間<br><span class="accent">金融</span>快報</h1>
+        <p class="hero-desc">由程式蛛每日自動彙整美股、台股、能源市場與總經數據，為投資人提供第一手的晨間情報。</p>
+        <div class="hero-date">星期二 08:30 發刊 · 劉佩姍 整理</div>
+    </div>
+    <div>
+        <div class="index-grid">
+            <div class="idx-card">
+                <div class="lbl">加權指數</div>
+                <div class="val">32,198</div>
+                <div class="chg dn">▼ 318 (-0.98%)</div>
+            </div>
+            <div class="idx-card">
+                <div class="lbl">台積電 ADR</div>
+                <div class="val">$179</div>
+                <div class="chg up">▲ +0.56%</div>
+            </div>
+            <div class="idx-card">
+                <div class="lbl">WTI 原油</div>
+                <div class="val">$103</div>
+                <div class="chg up">▲ +2.3%</div>
+            </div>
+            <div class="idx-card">
+                <div class="lbl">VIX 波動率</div>
+                <div class="val">30.2</div>
+                <div class="chg dn">▲ +4.8%</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="content">
+    <!-- Key Stats -->
+    <div class="big-stats">
+        <div class="stat-card">
+            <div class="stat-val accent">$111-115</div>
+            <div class="stat-lbl">布倫特油價區間</div>
+            <div class="stat-sub up">▲ 56% YoY</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-val">800-900</div>
+            <div class="stat-lbl">每日供應缺口（萬桶）</div>
+            <div class="stat-sub dn">⚠️ 霍爾木茲封鎖</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-val">-19%</div>
+            <div class="stat-lbl">META 月跌幅</div>
+            <div class="stat-sub dn">3月市值蒸發$3,100億</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-val accent">$275.95</div>
+            <div class="stat-lbl">NVDA 12M 目標價</div>
+            <div class="stat-sub up">▲ 66% 潛在漲幅</div>
+        </div>
+    </div>
+
+    <!-- Alert -->
+    <div class="alert-strip">
+        <div class="alert-icon">🚨</div>
+        <div class="alert-text">
+            <h4>高波動警示：VIX 升至 30 區間</h4>
+            <p>高波動期間建議：降低槓桿、降低交易頻率、降低單筆額度，避免重壓。</p>
+        </div>
+    </div>
+
+    <!-- Picks -->
+    <div class="section-title">📈 投資標的精選</div>
+    <div class="grid-2">
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-icon">✅</div>
+                <div>
+                    <div class="panel-title">買入標的</div>
+                    <div class="panel-sub">Strong Buy Signals</div>
+                </div>
+            </div>
+            <div class="ticker-row">
+                <div>
+                    <div class="ticker-name">XLE 能源ETF</div>
+                    <div class="ticker-desc">油價飆漲56%直接受惠</div>
+                </div>
+                <div class="ticker-right">
+                    <div class="ticker-price">~$98</div>
+                    <div class="ticker-chg up">▲ +25% YoY</div>
+                </div>
+            </div>
+            <div class="ticker-row">
+                <div>
+                    <div class="ticker-name">NVDA Nvidia</div>
+                    <div class="ticker-desc">PE 34x 十年最低估值</div>
+                </div>
+                <div class="ticker-right">
+                    <div class="ticker-price">~$166-174</div>
+                    <div class="ticker-chg up">目標 $275.95</div>
+                </div>
+            </div>
+            <div class="ticker-row">
+                <div>
+                    <div class="ticker-name">CRWD CrowdStrike</div>
+                    <div class="ticker-desc">網安剛需，Wolfe升評</div>
+                </div>
+                <div class="ticker-right">
+                    <div class="ticker-price">~$370</div>
+                    <div class="ticker-chg up">目標 $450</div>
+                </div>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="panel-header">
+                <div class="panel-icon">⚠️</div>
+                <div>
+                    <div class="panel-title">觀望 / 回避</div>
+                    <div class="panel-sub">Watch / Avoid</div>
+                </div>
+            </div>
+            <div class="ticker-row">
+                <div>
+                    <div class="ticker-name">航空公司 (AAL/UAL/DAL)</div>
+                    <div class="ticker-desc">油價$100+直接侵蝕成本</div>
+                </div>
+                <div class="ticker-right">
+                    <div class="ticker-price dn">高風險</div>
+                    <div class="ticker-chg dn">⚠️ 警覺</div>
+                </div>
+            </div>
+            <div class="ticker-row">
+                <div>
+                    <div class="ticker-name">META</div>
+                    <div class="ticker-desc">情緒觸底但法律風險未除</div>
+                </div>
+                <div class="ticker-right">
+                    <div class="ticker-price">~$510</div>
+                    <div class="ticker-chg">目標 $775 長線</div>
+                </div>
+            </div>
+            <div class="ticker-row">
+                <div>
+                    <div class="ticker-name">高本夢比 SaaS/AI軟體</div>
+                    <div class="ticker-desc">若Fed被迫升息壓力最大</div>
+                </div>
+                <div class="ticker-right">
+                    <div class="ticker-price dn">高風險</div>
+                    <div class="ticker-chg dn">本夢比压缩</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signals -->
+    <div class="section-title">📊 市場信號解讀</div>
+    <div class="signal-list">
+        <div class="signal-item">
+            <div class="signal-badge sig-buy">多頭</div>
+            <div class="signal-content">
+                <h4>價值股強勢輪動明確</h4>
+                <p>能源、金融等價值/實體資產明顯跑贏高本夢比科技股，Q1末市場風格切換信號確認，操作方向應順勢而為，提高價值股比重。</p>
+            </div>
+        </div>
+        <div class="signal-item">
+            <div class="signal-badge sig-watch">警覺</div>
+            <div class="signal-content">
+                <h4>VIX 30+ 高波動常態化</h4>
+                <p>VIX 高檔整理而非快速回落，代表市場情緒尚未穩定。高波動期間操作難度大增，建議降低交易頻率，耐心等待結構性底部出現。</p>
+            </div>
+        </div>
+        <div class="signal-item">
+            <div class="signal-badge sig-buy">佈局</div>
+            <div class="signal-content">
+                <h4>AI 基礎建設剛需不變</h4>
+                <p>Nvidia 估值回到十年合理水位，GPU 剛需明確。AI 基礎建設（晶片、能源）仍受青睞，為核心長線佈局方向。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div>FINWAVE · 晨間金融快報 2026.03.31 · 僅供參考，不構成投資建議</div>
+    <div>資料來源：CNBC · Bloomberg · Reuters · The Motley Fool · Fortune</div>
+</footer>
+
+</body>
+</html>
